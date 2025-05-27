@@ -1,0 +1,79 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Advanced Quaternary CPU Simulator v2</title>
+  <script src="quitSimulator.js" defer></script>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    label, select, input, textarea, button { margin: 0.5rem 0; display: block; }
+    #result, #cpuResult, #programCounter, #registers, #memory { margin-top: 1rem; white-space: pre; }
+  </style>
+</head>
+<body>
+  <h1>Quaternary Logic & CPU Simulator</h1>
+
+  <!-- Noise slider for voltage simulation -->
+  <div>
+    <label for="noiseLevel">Noise Level (±V): <span id="noiseValue">0.00</span></label>
+    <input id="noiseLevel" type="range" min="0" max="0.2" step="0.01" value="0">
+  </div>
+
+  <!-- Logic Gate Operations -->
+  <fieldset>
+    <legend>Logic Gate Simulator</legend>
+    <label>Input A:
+      <select id="valueA">
+        <option value="0">0</option><option value="1">1</option>
+        <option value="2">2</option><option value="3">3</option>
+      </select>
+    </label>
+    <label>Input B:
+      <select id="valueB">
+        <option value="0">0</option><option value="1">1</option>
+        <option value="2">2</option><option value="3">3</option>
+      </select>
+    </label>
+    <label>Operation:
+      <select id="operation">
+        <option value="and">AND (min)</option>
+        <option value="or">OR (max)</option>
+        <option value="xor">XOR</option>
+        <option value="nand">NAND</option>
+        <option value="nor">NOR</option>
+        <option value="notA">NOT A</option>
+        <option value="notB">NOT B</option>
+      </select>
+    </label>
+    <button id="computeBtn">Compute Logic</button>
+    <div id="result"></div>
+  </fieldset>
+
+  <!-- Program Loader -->
+  <fieldset>
+    <legend>Program Loader</legend>
+    <textarea id="programArea" rows="6" cols="60">
+// Example:
+// LOAD R0 2
+// LOAD R1 1
+// ADD R2 R0
+// CJMP R2 6
+// LOAD R2 3
+// JMP 0
+    </textarea>
+    <button id="loadProgramBtn">Load Program</button>
+    <div id="memory"></div>
+  </fieldset>
+
+  <!-- CPU Controls -->
+  <fieldset>
+    <legend>CPU Stepping</legend>
+    <label for="stepCount">Cycles to Step:</label>
+    <input id="stepCount" type="number" value="1" min="1" />
+    <button id="stepNCyclesBtn">Step Cycles</button>
+    <div id="programCounter"></div>
+    <div id="registers"></div>
+  </fieldset>
+</body>
+</html>
